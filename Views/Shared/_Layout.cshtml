@@ -1,0 +1,220 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - REWES KLİNİK PİLATES</title>
+    
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <style>
+        :root {
+            --dark-header: #212529; 
+            --forest-green: #2d4a3e; 
+            --btn-blue: #3498db; 
+            --btn-red: #e74c3c; 
+        }
+
+        body { font-family: 'Poppins', sans-serif; background-color: #ffffff; }
+
+        .top-info-bar { 
+            background-color: var(--dark-header); 
+            padding: 8px 0; 
+            color: #fff; 
+            font-size: 14px;
+        }
+
+        .navbar-main {
+            background-color: #fff;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .navbar-brand { 
+            font-weight: 700; 
+            color: var(--forest-green) !important; 
+            font-size: 22px;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-link { 
+            color: #555 !important; 
+            font-weight: 500; 
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover { color: var(--forest-green) !important; }
+
+        .btn-login-red {
+            background-color: var(--btn-red);
+            color: white !important;
+            border-radius: 5px;
+            padding: 6px 18px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .btn-entry-blue {
+            background-color: var(--btn-blue);
+            color: white !important;
+            border-radius: 5px;
+            padding: 6px 18px;
+            font-weight: 500;
+        }
+
+        .footer {
+            background-color: var(--forest-green);
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .footer a { color: #fff; text-decoration: none; }
+        
+        /* Bildirimlerin sayfa üzerinde sabit durması için */
+        .notification-container {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 9999;
+            min-width: 300px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="top-info-bar">
+            <div class="container d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-leaf text-success me-2"></i>
+                    <span class="fw-bold">REWES KLİNİK PİLATES</span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <a asp-controller="Home" asp-action="AvailableSlots" class="text-white text-decoration-none me-3 d-none d-md-inline">
+                        <i class="far fa-calendar-alt me-1"></i> Randevu Al
+                    </a>
+                    <a asp-controller="Account" asp-action="Login" class="btn-login-red btn-sm">Login</a>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navbar navbar-expand-lg navbar-main sticky-top shadow-sm">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                    <i class="fa-solid fa-seedling me-2"></i> REWES KLİNİK PİLATES
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/Index#hakkimizda">Hakkımızda</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/Index#hizmetler">Hizmetler</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-bold text-success" asp-controller="Home" asp-action="AvailableSlots">Boş Saatler</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/Index#iletisim">İletişim</a>
+                        </li>
+                        
+                        @* YÖNETİM BUTONU DÜZENLEMESİ *@
+                        @if (HttpContextAccessor.HttpContext.Session.GetString("Role") == "Admin")
+                        {
+                            <li class="nav-item ms-lg-2">
+                                <a class="nav-link fw-bold text-danger border-start ps-3" asp-controller="Admin" asp-action="ManageSlots">
+                                    <i class="fas fa-user-shield me-1"></i> Yönetim
+                                </a>
+                            </li>
+                        }
+                    </ul>
+
+                    <ul class="navbar-nav">
+                        @if (HttpContextAccessor.HttpContext.Session.GetString("UserName") != null)
+                        {
+                            <li class="nav-item dropdown text-end">
+                                <a class="nav-link dropdown-toggle fw-bold text-dark" href="#" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-user-circle me-1"></i>@HttpContextAccessor.HttpContext.Session.GetString("UserName")
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="userDropdown">
+                                    <li><a class="dropdown-item" asp-controller="Home" asp-action="MyAppointments">Randevularım</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item text-danger" asp-controller="Account" asp-action="Logout">Çıkış Yap</a></li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="btn-entry-blue d-inline-block text-decoration-none" asp-controller="Account" asp-action="Login">Giriş Yap</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    @* Bildirim Mesajları İçin Alan *@
+    <div class="notification-container">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show shadow-lg border-0 rounded-pill px-4" role="alert">
+                <i class="fas fa-check-circle me-2"></i> @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+    </div>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="footer py-5 mt-5">
+        <div class="container text-center text-md-start">
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <h5 class="fw-bold text-white mb-3">REWES KLİNİK PİLATES</h5>
+                    <p class="small">Klinik Pilates ve uzman fizyoterapist eşliğinde kişiye özel sağlık çözümleri.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="mb-3">
+                        <a href="#" class="me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp fa-lg"></i></a>
+                    </div>
+                    <p class="small mb-0">&copy; 2026 REWES - <a asp-action="Privacy">Gizlilik Politikası</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    @* Scriptler Tek Seferde ve Doğru Sırada *@
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Uyarı mesajlarını 3 saniye sonra yavaşça kapat
+            setTimeout(function () {
+                $(".alert").fadeOut('slow', function() {
+                    $(this).remove();
+                });
+            }, 3000);
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

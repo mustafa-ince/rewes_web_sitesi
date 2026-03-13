@@ -1,0 +1,90 @@
+@using REWES_WEB_SİTESİ.Models
+@model IEnumerable<TimeSlot>
+
+<div class="container mt-5 pt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold" style="color: #2d4a3e;">
+            <i class="fas fa-calendar-check me-2"></i> Seans Yönetim Paneli
+        </h2>
+        <div>
+            <a asp-controller="Admin" asp-action="ManageAppointments" class="btn btn-outline-dark rounded-pill px-4 me-2 shadow-sm">
+                <i class="fas fa-tasks me-1"></i> Randevu Talepleri
+            </a>
+            <button class="btn btn-success rounded-pill px-4 shadow-sm" data-bs-toggle="modal" data-bs-target="#addSlotModal">
+                <i class="fas fa-plus me-1"></i> Yeni Seans Ekle
+            </button>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+        <table class="table table-hover align-middle mb-0 bg-white">
+            <thead style="background-color: #2d4a3e; color: white;">
+                <tr>
+                    <th class="ps-4 py-3">Seans Tarihi ve Günü</th>
+                    <th class="py-3 text-center">Saat</th>
+                    <th class="py-3 text-center">Durum</th>
+                    <th class="text-center py-3">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var slot in Model)
+                    {
+                        <tr>
+                            <td class="ps-4 fw-bold text-dark">@slot.StartTime.ToString("dd MMMM yyyy dddd")</td>
+                            <td class="text-center fw-bold" style="color: #c5a059;">@slot.StartTime.ToString("HH:mm")</td>
+                            <td class="text-center">
+                                @if (slot.IsAvailable)
+                                {
+                                    <span class="badge rounded-pill px-3 py-2" style="background-color: #d4edda; color: #155724;">MÜSAİT</span>
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill px-3 py-2" style="background-color: #f8d7da; color: #721c24;">REZERVE</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <form asp-action="DeleteSlot" asp-route-id="@slot.Id" method="post" class="d-inline" onsubmit="return confirm('Bu seansı silmek istediğinize emin misiniz?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger border-0">
+                                        <i class="fas fa-trash-alt"></i> Sil
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="text-center py-5 text-muted fst-italic">Henüz tanımlanmış bir seans bulunmuyor. "Yeni Seans Ekle" butonunu kullanarak başlayabilirsiniz.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal fade" id="addSlotModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="fw-bold" style="color: #2d4a3e;">Yeni Seans Planla</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form asp-action="AddSlot" method="post">
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted text-uppercase">Başlangıç Tarihi ve Saati</label>
+                        <input name="startTime" type="datetime-local" class="form-control border-0 bg-light py-2" required />
+                    </div>
+                    <p class="small text-muted"><i class="fas fa-info-circle me-1"></i> Eklediğiniz seanslar otomatik olarak "Müsait" durumunda kaydedilir.</p>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Kapat</button>
+                    <button type="submit" class="btn btn-success rounded-pill px-4 shadow-sm">Sisteme Ekle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

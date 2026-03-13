@@ -1,0 +1,72 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+@model IEnumerable<REWES_WEB_SİTESİ.Models.TimeSlot>
+
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    var userName = HttpContextAccessor.HttpContext.Session.GetString("UserName");
+}
+
+<style>
+    :root {
+        --forest-green: #2d4a3e;
+        --gold-accent: #c5a059;
+    }
+    .hero-section {
+        height: 80vh;
+        /* Uzantılar .jpeg olarak doğrulandı */
+        background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('/images/reformer-hero.jpeg');
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+    }
+    .service-card {
+        background-color: var(--forest-green);
+        color: white;
+        border: none;
+        transition: transform 0.3s;
+    }
+    .service-card:hover { transform: translateY(-10px); }
+    .text-gold { color: var(--gold-accent); }
+    .btn-gold { 
+        background-color: var(--gold-accent); 
+        color: white; 
+        border: none;
+    }
+    .btn-gold:hover { background-color: #b08e4d; color: white; }
+    .hover-zoom { transition: transform 0.3s; }
+    .hover-zoom:hover { transform: scale(1.05); }
+</style>
+
+<div class="hero-section shadow-lg mb-5">
+    <div class="container text-center text-white">
+        <h1 class="display-3 fw-bold mb-3">Bedeninle Yeniden Tanış</h1>
+        <p class="lead mb-4 fs-4">Klinik Pilates ve uzman fizyoterapist eşliğinde kişiye özel sağlık çözümleri.</p>
+        
+        <div class="d-flex justify-content-center gap-3">
+            <a asp-controller="Home" asp-action="AvailableSlots" class="btn btn-gold btn-lg px-5 rounded-pill shadow">Boş Saatleri Gör</a>
+            @if (userName == null)
+            {
+                <a asp-controller="Account" asp-action="Login" class="btn btn-outline-light btn-lg px-5 rounded-pill shadow">Şimdi Başla</a>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="container my-5" id="galeri">
+    <h2 class="text-center mb-5 display-6 fw-bold" style="color: var(--forest-green)">Merkezimizden Kareler</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <img src="/images/reformer-hero.jpeg" class="img-fluid rounded shadow-sm hover-zoom" alt="Reformer Alanı">
+        </div>
+        <div class="col-md-4">
+            <img src="/images/salon-detay.jpeg" class="img-fluid rounded shadow-sm hover-zoom" alt="Salon Detay">
+        </div>
+        <div class="col-md-4">
+            <img src="/images/galeri-belgeler.jpeg" class="img-fluid rounded shadow-sm hover-zoom" alt="Sertifikalarımız">
+        </div>
+    </div>
+</div>
+
+<div id="h

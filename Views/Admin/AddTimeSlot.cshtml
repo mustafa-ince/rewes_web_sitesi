@@ -1,0 +1,27 @@
+@model REWES_WEB_SİTESİ.Models.TimeSlot
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h4 class="mb-0"><i class="fas fa-calendar-plus me-2"></i>Yeni Randevu Saati Ekle</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="AddTimeSlot" method="post">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Başlangıç Tarihi ve Saati</label>
+                            <input asp-for="StartTime" type="datetime-local" class="form-control form-control-lg" required />
+                            <small class="text-muted">Üyelerin randevu alabileceği tam saati seçin.</small>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">Sisteme Kaydet</button>
+                            <a asp-action="ManageSlots" class="btn btn-outline-secondary">Listeye Geri Dön</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

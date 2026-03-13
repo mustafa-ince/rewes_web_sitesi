@@ -1,0 +1,60 @@
+@model IEnumerable<REWES_WEB_SİTESİ.Models.AdminAppointmentViewModel>
+
+<div class="container mt-5 py-5">
+    <div class="text-center mb-5">
+        <h2 class="display-6 fw-bold" style="color: #2d4a3e;">Randevularım</h2>
+        <p class="text-muted">Seanslarınızın durumunu buradan takip edebilirsiniz.</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive shadow-lg rounded-4 border-0">
+                    <table class="table table-hover align-middle bg-white mb-0">
+                        <thead style="background-color: #2d4a3e; color: white;">
+                            <tr>
+                                <th class="ps-4 py-3">Seans Tarihi</th>
+                                <th>Saat</th>
+                                <th>Durum</th>
+                                <th>Talep Tarihi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var app in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4 fw-bold">@app.SlotStartTime.ToString("dd MMMM yyyy dddd")</td>
+                                    <td class="fw-bold" style="color: #c5a059;">@app.SlotStartTime.ToString("HH:mm")</td>
+                                    <td>
+                                        @if (app.Status == "Onaylandı")
+                                        {
+                                            <span class="badge rounded-pill bg-success px-3 py-2">Onaylandı</span>
+                                        }
+                                        else if (app.Status == "Beklemede")
+                                        {
+                                            <span class="badge rounded-pill bg-warning text-dark px-3 py-2">Beklemede</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge rounded-pill bg-danger px-3 py-2">İptal Edildi</span>
+                                        }
+                                    </td>
+                                    <td class="small text-muted">@app.RequestDate.ToString("dd/MM/yyyy HH:mm")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center p-5 bg-light rounded-4 shadow-sm">
+                    <i class="fas fa-calendar-times fa-4x text-muted mb-3 opacity-50"></i>
+                    <h4 class="text-muted">Henüz bir randevunuz bulunmuyor.</h4>
+                    <a asp-controller="Home" asp-action="AvailableSlots" class="btn btn-success rounded-pill px-5 mt-3 shadow">Hemen Seans Seç</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

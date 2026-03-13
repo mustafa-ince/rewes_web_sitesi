@@ -1,0 +1,51 @@
+@model IEnumerable<REWES_WEB_SİTESİ.Models.AdminAppointmentViewModel>
+
+<div class="container mt-5">
+    <h2 class="mb-4" style="color: #2d4a3e;"><i class="fas fa-tasks me-2"></i>Randevu Talepleri</h2>
+    <div class="card shadow-sm border-0" style="border-radius: 15px;">
+        <table class="table table-hover align-middle mb-0">
+            <thead style="background-color: #2d4a3e; color: white;">
+                <tr>
+                    <th>Danışan</th>
+                    <th>Seans Saati</th>
+                    <th>Durum</th>
+                    <th class="text-center">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <strong>@item.UserFullName</strong><br />
+                            <small class="text-muted">@item.UserEmail</small>
+                        </td>
+                        <td>@item.SlotStartTime.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            <span class="badge @(item.Status == "Onaylandı" ? "bg-success" : "bg-warning")">@item.Status</span>
+                        </td>
+                        <td class="text-center">
+                            <form asp-action="UpdateStatus" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@item.AppointmentId" />
+                                <button name="status" value="Onaylandı" class="btn btn-sm btn-success rounded-pill px-3">Onayla</button>
+                                <button name="status" value="İptal Edildi" class="btn btn-sm btn-danger rounded-pill px-3">İptal</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                @if (Model != null && Model.Any())
+    {
+        @foreach (var item in Model)
+        {
+            }
+    }
+    else
+    {
+        <tr>
+            <td colspan="4" class="text-center py-4 text-muted fst-italic">Bekleyen randevu talebi bulunmuyor.</td>
+        </tr>
+    }
+            </tbody>
+        </table>
+    </div>
+</div>

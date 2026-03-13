@@ -1,0 +1,76 @@
+@model IEnumerable<REWES_WEB_SİTESİ.Models.TimeSlot>
+
+<div class="container mt-5 py-5">
+    <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold" style="color: #2d4a3e;">Randevu Takvimi</h2>
+        <p class="text-muted fs-5">Fzt. Esra Onaran ile size en uygun seans vaktini belirleyin.</p>
+        <div class="mx-auto mt-3" style="width: 60px; height: 3px; background-color: #c5a059;"></div>
+    </div>
+
+    <div class="row justify-content-center">
+        @if (Model != null && Model.Any())
+        {
+            @* Seansları günlere göre grupluyoruz *@
+            var groupedSlots = Model.GroupBy(s => s.StartTime.Date).OrderBy(g => g.Key);
+
+            @foreach (var dayGroup in groupedSlots)
+            {
+                <div class="col-12 mb-4">
+                    <div class="card border-0 shadow-sm p-4" style="border-radius: 20px; background-color: #fcfcfc;">
+                        <h5 class="fw-bold mb-4 d-flex align-items-center" style="color: #2d4a3e;">
+                            <i class="fas fa-calendar-day me-2 text-success"></i>
+                            @dayGroup.Key.ToString("dd MMMM yyyy dddd")
+                        </h5>
+                        
+                        <div class="row g-3">
+                            @foreach (var slot in dayGroup)
+                            {
+                                <div class="col-6 col-md-3 col-lg-2">
+                                    <div class="card h-100 border shadow-none text-center p-2 transition-hover bg-white" style="border-radius: 15px;">
+                                        <div class="small fw-bold text-muted mb-2">Seans</div>
+                                        <h5 class="fw-bold mb-3">@slot.StartTime.ToString("HH:mm")</h5>
+                                        
+                                        <form asp-action="BookAppointment" method="post">
+                                            <input type="hidden" name="slotId" value="@slot.Id" />
+                                            <button type="submit" class="btn btn-sm w-100 rounded-pill fw-bold" 
+                                                    style="background-color: #2d4a3e; color: white;">
+                                                Seç
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-md-8 text-center">
+                <div class="card border-0 shadow-sm p-5" style="border-radius: 20px;">
+                    <i class="fas fa-calendar-minus fa-4x mb-4 text-muted opacity-50"></i>
+                    <h4 class="text-muted">Şu an için müsait bir seans bulunmamaktadır.</h4>
+                    <p class="text-muted mb-4">Yeni seanslar eklendiğinde burada listelenecektir.</p>
+                    <a href="/Home/Index#iletisim" class="btn btn-outline-secondary rounded-pill px-4">İletişime Geç</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    /* Günlük kartların içindeki saat kutuları için efektler */
+    .transition-hover {
+        transition: all 0.3s ease;
+    }
+    .transition-hover:hover {
+        transform: translateY(-5px);
+        border-color: #c5a059 !important;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08) !important;
+    }
+    .btn:hover {
+        opacity: 0.9;
+        transform: scale(1.03);
+    }
+</style>

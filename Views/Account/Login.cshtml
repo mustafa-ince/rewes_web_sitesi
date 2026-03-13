@@ -1,0 +1,75 @@
+<div class="container mt-5 pt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            @if (TempData["LoginMessage"] != null)
+            {
+                <div class="alert alert-info alert-dismissible fade show shadow-sm border-start border-info border-4 mb-4" role="alert">
+                    <i class="fas fa-info-circle me-2"></i> @TempData["LoginMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <div class="card border-0 shadow-lg" style="border-radius: 20px overflow: hidden;">
+                <div class="p-4 text-center text-white" style="background-color: #2d4a3e;">
+                    <i class="fa-solid fa-leaf fa-3x mb-3" style="color: #c5a059;"></i>
+                    <h2 class="fw-bold">Hoş Geldiniz</h2>
+                    <p class="small opacity-75 mb-0">Sağlıklı bir yaşam için giriş yapın</p>
+                </div>
+
+                <div class="card-body p-5">
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger border-0 small">
+                            <i class="fas fa-exclamation-triangle me-2"></i> @ViewBag.Error
+                        </div>
+                    }
+
+                    <form asp-action="Login" method="post">
+                        <div class="form-group mb-4">
+                            <label class="form-label fw-bold text-muted small text-uppercase">E-posta Adresi</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0"><i class="fas fa-envelope text-muted"></i></span>
+                                <input name="email" type="email" class="form-control border-0 bg-light" placeholder="ornek@mail.com" required />
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label class="form-label fw-bold text-muted small text-uppercase">Şifre</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0"><i class="fas fa-lock text-muted"></i></span>
+                                <input name="password" type="password" class="form-control border-0 bg-light" placeholder="••••••••" required />
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-lg w-100 shadow-sm text-white rounded-pill" style="background-color: #2d4a3e; font-size: 16px;">
+                            Giriş Yap
+                        </button>
+
+                        <div class="mt-4 text-center">
+                            <a href="/Account/ForgotPassword" class="text-decoration-none small text-muted hover-gold">
+                                <i class="fas fa-key me-1"></i> Şifremi Unuttum
+                            </a>
+                            <hr class="my-4 opacity-25">
+                            <p class="small text-muted mb-0">Henüz hesabınız yok mu? 
+                                <a href="/Account/Register" class="fw-bold text-decoration-none" style="color: #c5a059;">Kayıt Ol</a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="/" class="text-muted text-decoration-none small">
+                    <i class="fas fa-arrow-left me-1"></i> Ana Sayfaya Dön
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hover-gold:hover { color: #c5a059 !important; }
+    .input-group-text { border-radius: 10px 0 0 10px !important; }
+    .form-control { border-radius: 0 10px 10px 0 !important; }
+    .form-control:focus { box-shadow: none; background-color: #f0f4f2 !important; }
+</style>
